@@ -1,97 +1,65 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Tower Brick
 
-# Getting Started
+Мобільна гра на React Native та TypeScript. React Navigation керує стеком гри та п’ятьма вкладками. Усі зображення зберігаються локально в `src/assets`.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Запуск
 
-## Step 1: Start Metro
-
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
-
-To start the Metro dev server, run the following command from the root of your React Native project:
+Потрібні Node.js 22.11+, Xcode для iOS або JDK 17 та Android SDK для Android.
 
 ```sh
-# Using npm
+npm install
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
+В іншому терміналі:
 
 ```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+або:
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+```sh
+npm run android
+```
 
-## Step 3: Modify your app
+Після зміни нативних залежностей встановіть iOS Pods командою `cd ios && pod install`.
 
-Now that you have successfully run the app, let's make changes!
+## Структура
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+- `src/navigation`: типізований стек та вкладки React Navigation.
+- `src/screens`: завантаження, онбординг, дім, ігри, магазин, статистика та профіль.
+- `src/components`: спільні компоненти, SVG-іконки, градієнтні кнопки та діалоги.
+- `src/game`: обчислення перекриття блоків, швидкості та множника.
+- `src/state`: стан гравця, перевірки транзакцій та послідовне збереження AsyncStorage.
+- `src/data`: три режими, сім світів і двадцять місій.
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## Правила
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+Новий гравець отримує 5 000 віртуальних Bricks. Історія й статистика порожні. Ім’я профілю можна змінити; онбординг показується лише до його завершення. Завантажувальна WebView-анімація триває чотири секунди.
 
-## Congratulations! :tada:
+Вартість входу: Skyline від 10, Golden від 100, Neon від 250 Bricks. Golden і Neon рухають блоки швидше. Ставка списується один раз на початку раунду. Cash Out доступний лише після успішного приземлення. Промах або вихід із незавершеного раунду втрачає ставку та незабраний виграш. Перезапуск застосунку після незавершеного раунду записує його як програш без повторного списання.
 
-You've successfully run and modified your React Native App. :partying_face:
+Perfect зберігає ширину; серії 3 і 5 розширюють блок на 5% і 10% до початкової ширини. Серія 7 додає до потенційного виграшу 50% ставки. Бонус виплачується тільки через Cash Out. Кожен поставлений блок дає 5 XP після завершення раунду, кожні 100 XP — новий рівень.
 
-### Now what?
+Щоденна нагорода доступна раз на локальну календарну дату. Пропущений день скидає серію, після сьомого дня цикл починається знову. Куплені світи встановлюються окремо. Нагороди місій видаються один раз після натискання Claim Reward.
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+Гра працює офлайн, без реальних платежів. Збереження локальне для поточної установки застосунку.
 
-# Troubleshooting
+## Перевірки
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+```sh
+npm run typecheck
+npm test -- --runInBand
+npm run lint
+```
 
-# Learn More
+## Builder Academy та адаптивність
 
-To learn more about React Native, take a look at the following resources:
+З домашнього екрана або переліку ігор відкривається Builder Academy. У розділі є три авторські офлайн-посібники англійською, три відео TED-Ed та стаття The Skyscraper Center. Пошук і фільтри допомагають знайти матеріал, а обране й позначки прочитаного зберігаються в AsyncStorage. Зовнішні матеріали відкриваються в системному браузері лише після натискання кнопки; їх доступність залежить від видавця та інтернет-з’єднання.
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Компонування реагує на поточну ширину вікна та масштаб шрифту. На широкому екрані з’являються колонки, двопанельний онбординг і читання; від 900 pt навігація переміщується збоку. На вузьких екранах колонки зменшуються, елементи переносяться, діалоги можна прокручувати. Портретне блокування зняте, Android activity підтримує зміну розміру.
+
+Для складання й розгортання екрана використовується незалежне від моделі пристрою компонування. Ігровий світ завжди має координати 320 × 400, а його видимий розмір масштабується. Зміна ширини чи висоти в активному раунді ставить гру на паузу, не створюючи нової ставки або виплати.
+
+Анімації використовують React Native Animated, підтримують системне Reduce Motion та припиняють декоративний рух у фоні й на неактивних вкладках. Додаткові анімаційні залежності не потрібні. Усі 21 локальне зображення мають тематичні назви; невикористані зображення й шаблонний текст нативного стартового екрана прибрані.
