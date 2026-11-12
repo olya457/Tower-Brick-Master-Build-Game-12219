@@ -102,8 +102,11 @@ export default function OnboardingScreen() {
           styles.footer,
           {
             paddingBottom: Math.max(16, insets.bottom + 10),
-            paddingLeft: Math.max(24, insets.left + 16),
-            paddingRight: Math.max(24, insets.right + 16),
+            paddingHorizontal: Math.max(
+              24,
+              insets.left + 16,
+              insets.right + 16,
+            ),
           },
         ]}
       >

@@ -278,7 +278,7 @@ export function Screen({
   header?: boolean;
 }) {
   const focused = useIsFocused();
-  const { padding, insets } = useLayout();
+  const { padding, insets, landscape } = useLayout();
   const tabBarHeight = useContext(BottomTabBarHeightContext);
   return (
     <MotionScope active={focused}>
@@ -298,7 +298,7 @@ export function Screen({
               {
                 paddingHorizontal: padding,
                 paddingBottom:
-                  tabBarHeight === undefined
+                  tabBarHeight === undefined || landscape
                     ? 32 + insets.bottom
                     : 108 + insets.bottom,
                 width: '100%',

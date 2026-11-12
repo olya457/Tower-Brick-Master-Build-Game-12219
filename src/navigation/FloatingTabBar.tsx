@@ -9,18 +9,33 @@ export default function FloatingTabBar({
   navigation,
 }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
+  const rail = width > height;
+  const barHeight = Math.min(360, height - insets.top - insets.bottom - 40);
   const barWidth = Math.min(460, width - insets.left - insets.right - 40);
   return (
     <View
       style={[
         styles.bar,
-        {
-          width: barWidth,
-          left:
-            insets.left + (width - insets.left - insets.right - barWidth) / 2,
-          bottom: insets.bottom + 20,
-        },
+        rail
+          ? {
+              width: 68,
+              height: barHeight,
+              left: insets.left + 20,
+              top:
+                insets.top +
+                (height - insets.top - insets.bottom - barHeight) / 2,
+              flexDirection: 'column',
+              paddingHorizontal: 0,
+              paddingVertical: 8,
+            }
+          : {
+              width: barWidth,
+              left:
+                insets.left +
+                (width - insets.left - insets.right - barWidth) / 2,
+              bottom: insets.bottom + 20,
+            },
       ]}
     >
       {state.routes.map((route, index) => {
@@ -47,6 +62,7 @@ export default function FloatingTabBar({
             }
             style={({ pressed }) => [
               styles.item,
+              rail && { width: '100%', height: undefined },
               { opacity: pressed ? 0.65 : 1 },
             ]}
           >

@@ -17,13 +17,19 @@ import GameScreen from '../screens/GameScreen';
 import AcademyScreen from '../screens/AcademyScreen';
 import ArticleScreen from '../screens/ArticleScreen';
 import FloatingTabBar from './FloatingTabBar';
+import { useLayout } from '../hooks/useLayout';
 const Stack = createNativeStackNavigator<RootParams>();
 const Tabs = createBottomTabNavigator<TabParams>();
 function MainTabs() {
+  const { landscape, insets } = useLayout();
   return (
     <Tabs.Navigator
       tabBar={props => <FloatingTabBar {...props} />}
-      screenOptions={{ headerShown: false, animation: 'fade' }}
+      screenOptions={{
+        headerShown: false,
+        animation: 'fade',
+        sceneStyle: { paddingLeft: landscape ? insets.left + 108 : 0 },
+      }}
     >
       <Tabs.Screen name="Home" component={HomeScreen} />
       <Tabs.Screen name="Towers" component={TowersScreen} />
