@@ -1,6 +1,7 @@
+import { Artwork } from '../components/Artwork';
 import React from 'react';
 import { ResponsiveGrid } from '../components/ResponsiveGrid';
-import { Image, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootParams } from '../navigation/types';
@@ -28,10 +29,7 @@ export default function TowersScreen() {
         {modes.map((mode, i) => (
           <Card key={mode.id} style={{ padding: 0 }}>
             <View>
-              <Image
-                source={mode.image}
-                style={{ width: '100%', aspectRatio: 2 }}
-              />
+              <Artwork source={mode.image} aspectRatio={2} />
               <Text
                 style={{
                   position: 'absolute',

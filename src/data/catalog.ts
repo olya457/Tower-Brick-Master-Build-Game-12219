@@ -1,4 +1,5 @@
 export const assets = {
+  logo: require('../assets/tower-brick-logo.png'),
   splash: require('../assets/tower-brick-splash.png'),
   onboarding: [
     require('../assets/onboarding-stack.png'),

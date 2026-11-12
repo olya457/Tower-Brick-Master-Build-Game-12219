@@ -1,6 +1,7 @@
+import { Artwork } from '../components/Artwork';
 import React, { useState } from 'react';
 import { ResponsiveGrid } from '../components/ResponsiveGrid';
-import { Image, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import Svg, {
   Circle,
   Defs,
@@ -48,9 +49,10 @@ export default function StatsScreen({
     return (
       <Screen>
         <View style={{ alignItems: 'center', gap: 20, paddingVertical: 40 }}>
-          <Image
+          <Artwork
             source={assets.onboarding[0]}
-            style={{ width: '72%', aspectRatio: 0.75, borderRadius: 24 }}
+            aspectRatio={0.75}
+            style={{ width: '72%', maxWidth: 280, borderRadius: 24 }}
           />
           <Label>YOUR STORY STARTS HERE</Label>
           <Title>NO TOWERS BUILT YET</Title>

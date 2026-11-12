@@ -3,8 +3,7 @@ import { ActivityIndicator, Text, View } from 'react-native';
 import { NavigationContainer, DarkTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, Icon, Popup } from '../components/ui';
+import { colors, Popup } from '../components/ui';
 import { useGame } from '../state/GameProvider';
 import { RootParams, TabParams } from './types';
 import SplashScreen from '../screens/SplashScreen';
@@ -17,49 +16,14 @@ import ProfileScreen from '../screens/ProfileScreen';
 import GameScreen from '../screens/GameScreen';
 import AcademyScreen from '../screens/AcademyScreen';
 import ArticleScreen from '../screens/ArticleScreen';
-import { useLayout } from '../hooks/useLayout';
+import FloatingTabBar from './FloatingTabBar';
 const Stack = createNativeStackNavigator<RootParams>();
 const Tabs = createBottomTabNavigator<TabParams>();
 function MainTabs() {
-  const insets = useSafeAreaInsets();
-  const { rail } = useLayout();
   return (
     <Tabs.Navigator
-      screenOptions={({ route }) => ({
-        headerShown: false,
-        animation: 'fade',
-        tabBarPosition: rail ? 'left' : 'bottom',
-        tabBarLabelPosition: 'below-icon',
-        tabBarStyle: {
-          backgroundColor: '#080f19',
-          borderTopColor: '#243d54',
-          ...(rail ? { width: 100 } : { height: 66 + insets.bottom }),
-          paddingTop: 10,
-          paddingBottom: Math.max(10, insets.bottom),
-        },
-        tabBarActiveTintColor: colors.yellow,
-        tabBarInactiveTintColor: '#627e9a',
-        tabBarLabelStyle: {
-          fontSize: 8,
-          letterSpacing: 0.6,
-          fontWeight: '800',
-          marginBottom: 5,
-        },
-        tabBarIcon: ({ focused, color }) => (
-          <View
-            style={{
-              width: 52,
-              height: 34,
-              borderRadius: 12,
-              alignItems: 'center',
-              justifyContent: 'center',
-              backgroundColor: focused ? '#302c1b' : 'transparent',
-            }}
-          >
-            <Icon name={route.name} color={color} size={23} />
-          </View>
-        ),
-      })}
+      tabBar={props => <FloatingTabBar {...props} />}
+      screenOptions={{ headerShown: false, animation: 'fade' }}
     >
       <Tabs.Screen name="Home" component={HomeScreen} />
       <Tabs.Screen name="Towers" component={TowersScreen} />

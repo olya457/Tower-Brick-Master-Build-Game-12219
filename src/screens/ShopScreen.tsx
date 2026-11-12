@@ -1,5 +1,6 @@
+import { Artwork } from '../components/Artwork';
 import React, { useState } from 'react';
-import { Image, Modal, Pressable, ScrollView, Text, View } from 'react-native';
+import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import { ResponsiveGrid } from '../components/ResponsiveGrid';
 import { worlds } from '../data/catalog';
 import { useGame } from '../state/GameProvider';
@@ -79,10 +80,7 @@ export default function ShopScreen() {
                 }}
               >
                 <View>
-                  <Image
-                    source={world.image}
-                    style={{ width: '100%', aspectRatio: 1 }}
-                  />
+                  <Artwork source={world.image} aspectRatio={1} />
                   {state.equipped === world.id && (
                     <Text
                       style={{
@@ -168,10 +166,7 @@ export default function ShopScreen() {
                 }}
               >
                 <View>
-                  <Image
-                    source={selected.image}
-                    style={{ width: '100%', aspectRatio: 1.1 }}
-                  />
+                  <Artwork source={selected.image} aspectRatio={1.1} />
                   <Pressable
                     accessibilityLabel="Close preview"
                     onPress={() => setSelected(null)}

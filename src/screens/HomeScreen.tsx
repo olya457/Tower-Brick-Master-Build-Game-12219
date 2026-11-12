@@ -12,7 +12,6 @@ import {
   View,
 } from 'react-native';
 import { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
-import LinearGradient from 'react-native-linear-gradient';
 import { TabParams } from '../navigation/types';
 import { assets, dailyRewards } from '../data/catalog';
 import { dailyStatus, dayKey, metrics, useGame } from '../state/GameProvider';
@@ -56,17 +55,15 @@ export default function HomeScreen({
         style={styles.hero}
         imageStyle={{ borderRadius: 22 }}
       >
-        <LinearGradient
-          colors={['#06152744', '#08162ba8']}
-          style={styles.heroContent}
-        >
+        <View pointerEvents="none" style={styles.heroShade} />
+        <View style={styles.heroContent}>
           <Label>THE SKY IS YOURS</Label>
           <Title>WELCOME TO</Title>
           <Text style={styles.heroTitle}>TOWER BRICK</Text>
           <Text
             style={[
               s.body,
-              { maxWidth: 210, marginVertical: 12, color: '#b6c7db' },
+              { maxWidth: 210, marginVertical: 12, color: '#e0eaf5' },
             ]}
           >
             Stack with precision. Rise above the city. Claim legendary rewards.
@@ -77,7 +74,7 @@ export default function HomeScreen({
               onPress={() => navigation.navigate('Towers')}
             />
           </View>
-        </LinearGradient>
+        </View>
       </ImageBackground>
       <Card>
         <View style={s.between}>
@@ -243,7 +240,16 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
   },
-  heroContent: { flex: 1, padding: 20, justifyContent: 'center' },
+  heroShade: {
+    ...StyleSheet.absoluteFill,
+    backgroundColor: 'rgba(3, 15, 29, 0.28)',
+  },
+  heroContent: {
+    width: '100%',
+    minHeight: 255,
+    padding: 20,
+    justifyContent: 'center',
+  },
   heroTitle: { fontSize: 29, fontWeight: '900', color: colors.yellow },
   streak: {
     color: colors.yellow,

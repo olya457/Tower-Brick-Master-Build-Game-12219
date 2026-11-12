@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useContext, useEffect, useRef } from 'react';
 import {
   Animated,
   Modal,
@@ -17,6 +17,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Path, Circle } from 'react-native-svg';
 import { useGame } from '../state/GameProvider';
 import { useIsFocused } from '@react-navigation/native';
+import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
 import { useLayout } from '../hooks/useLayout';
 import {
   MotionScope,
@@ -25,7 +26,6 @@ import {
   useEntrance,
   useMotion,
 } from './Motion';
-const AnimatedGradient = Animated.createAnimatedComponent(LinearGradient);
 export const colors = {
   bg: '#070f1b',
   panel: '#112033',
@@ -145,12 +145,14 @@ export function Card({
 }) {
   const motion = useEntrance();
   return (
-    <AnimatedGradient
-      colors={['#192b41', '#0d1929']}
-      style={[s.card, style, motion]}
-    >
+    <Animated.View style={[s.card, style, motion]}>
+      <LinearGradient
+        pointerEvents="none"
+        colors={['#192b41', '#0d1929']}
+        style={StyleSheet.absoluteFill}
+      />
       {children}
-    </AnimatedGradient>
+    </Animated.View>
   );
 }
 export function Button({
@@ -190,25 +192,28 @@ export function Button({
         !compact && { width: '100%' },
       ]}
     >
-      <Animated.View style={{ transform: [{ scale }] }}>
+      <Animated.View
+        style={[
+          s.button,
+          compact && { minHeight: 44, paddingHorizontal: 12 },
+          secondary && { borderColor: colors.border },
+          { overflow: 'hidden', transform: [{ scale }] },
+        ]}
+      >
         <LinearGradient
+          pointerEvents="none"
           colors={secondary ? ['#203b54', '#14283e'] : ['#ffe876', '#f8bd28']}
+          style={StyleSheet.absoluteFill}
+        />
+        <Text
           style={[
-            s.button,
-            compact && { minHeight: 44, paddingHorizontal: 12 },
-            secondary && { borderColor: colors.border },
+            s.buttonText,
+            secondary && { color: colors.blue },
+            compact && { fontSize: 10 },
           ]}
         >
-          <Text
-            style={[
-              s.buttonText,
-              secondary && { color: colors.blue },
-              compact && { fontSize: 10 },
-            ]}
-          >
-            {title}
-          </Text>
-        </LinearGradient>
+          {title}
+        </Text>
       </Animated.View>
     </Pressable>
   );
@@ -273,14 +278,17 @@ export function Screen({
   header?: boolean;
 }) {
   const focused = useIsFocused();
-  const { padding } = useLayout();
+  const { padding, insets } = useLayout();
+  const tabBarHeight = useContext(BottomTabBarHeightContext);
   return (
     <MotionScope active={focused}>
-      <LinearGradient
-        colors={['#132d49', '#0b1525', '#060d17']}
-        locations={[0, 0.4, 1]}
-        style={s.fill}
-      >
+      <View style={s.fill}>
+        <LinearGradient
+          pointerEvents="none"
+          colors={['#132d49', '#0b1525', '#060d17']}
+          locations={[0, 0.4, 1]}
+          style={StyleSheet.absoluteFill}
+        />
         <SkylineGlow />
         <SafeAreaView edges={['top', 'left', 'right']} style={s.fill}>
           {header && <Header />}
@@ -289,6 +297,10 @@ export function Screen({
               s.content,
               {
                 paddingHorizontal: padding,
+                paddingBottom:
+                  tabBarHeight === undefined
+                    ? 32 + insets.bottom
+                    : 108 + insets.bottom,
                 width: '100%',
                 maxWidth: 1100,
                 alignSelf: 'center',
@@ -299,7 +311,7 @@ export function Screen({
             <Reveal style={{ gap: 18 }}>{children}</Reveal>
           </ScrollView>
         </SafeAreaView>
-      </LinearGradient>
+      </View>
     </MotionScope>
   );
 }

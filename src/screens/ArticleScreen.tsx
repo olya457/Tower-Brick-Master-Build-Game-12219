@@ -1,5 +1,6 @@
+import { Artwork } from '../components/Artwork';
 import React, { useState } from 'react';
-import { Image, Linking, Text, View } from 'react-native';
+import { Linking, Text, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootParams } from '../navigation/types';
 import { academy } from '../data/academy';
@@ -58,13 +59,10 @@ export default function ArticleScreen({
         }}
       >
         <View style={{ width: expanded ? '36%' : '100%', gap: 16 }}>
-          <Image
+          <Artwork
             source={item.image}
-            style={{
-              width: '100%',
-              aspectRatio: expanded ? 0.85 : 1.8,
-              borderRadius: 22,
-            }}
+            aspectRatio={expanded ? 0.85 : 1.8}
+            style={{ borderRadius: 22 }}
           />
           <Label>{item.kind.toUpperCase()} · ENGLISH</Label>
           <Body>{item.publisher}</Body>
