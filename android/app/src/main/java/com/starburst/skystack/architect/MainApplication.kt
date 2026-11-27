@@ -1,4 +1,4 @@
-package com.partouche.towerbrickmaster.buildgame
+package com.starburst.skystack.architect
 
 import android.app.Application
 import com.facebook.react.PackageList

@@ -1,3 +1,4 @@
+import LinearGradient from 'react-native-linear-gradient';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Animated,
@@ -291,6 +292,11 @@ export default function GameScreen({
       style={styles.root}
       edges={['top', 'bottom', 'left', 'right']}
     >
+      <LinearGradient
+        pointerEvents="none"
+        colors={colors.background}
+        style={StyleSheet.absoluteFill}
+      />
       <SkylineGlow />
       <ScrollView
         contentContainerStyle={{ flexGrow: 1, alignItems: 'center' }}
@@ -671,12 +677,12 @@ export default function GameScreen({
 }
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg },
-  metrics: { flexDirection: 'row', padding: 12, backgroundColor: '#112137' },
-  shade: { ...StyleSheet.absoluteFill, backgroundColor: '#06132335' },
+  metrics: { flexDirection: 'row', padding: 12, backgroundColor: '#48291c' },
+  shade: { ...StyleSheet.absoluteFill, backgroundColor: '#36190c35' },
   platform: {
     position: 'absolute',
     height: 10,
-    backgroundColor: '#43c5ff',
+    backgroundColor: '#ffbb71',
     borderBottomWidth: 4,
     borderColor: colors.yellow,
     borderRadius: 2,
@@ -696,7 +702,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     fontSize: 30,
     fontWeight: '900',
-    textShadowColor: '#071221',
+    textShadowColor: '#2e170e',
     textShadowRadius: 8,
     textShadowOffset: { width: 0, height: 2 },
   },

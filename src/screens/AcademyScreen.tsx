@@ -86,7 +86,7 @@ export default function AcademyScreen({
                 <Body>{item.summary}</Body>
                 <Text style={s.micro}>{item.publisher}</Text>
                 {state.readArticles.includes(item.id) && (
-                  <Text style={{ color: colors.blue, fontSize: 11 }}>
+                  <Text style={{ color: colors.accent, fontSize: 11 }}>
                     ✓ Marked as read
                   </Text>
                 )}

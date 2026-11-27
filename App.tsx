@@ -7,7 +7,7 @@ import AppNavigator from './src/navigation/AppNavigator';
 export default function App() {
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle="light-content" backgroundColor="#0c1a2d" />
+      <StatusBar barStyle="light-content" backgroundColor="#60331e" />
       <MotionProvider>
         <GameProvider>
           <AppNavigator />

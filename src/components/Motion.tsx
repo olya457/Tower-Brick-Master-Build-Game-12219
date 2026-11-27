@@ -160,7 +160,7 @@ export function SkylineGlow() {
           top: 100,
           right: -100,
           borderRadius: 140,
-          backgroundColor: '#3fbdff',
+          backgroundColor: '#ee9b4d',
           opacity: progress.interpolate({
             inputRange: [0, 1],
             outputRange: [0.025, 0.065],
@@ -191,7 +191,7 @@ export function SkylineGlow() {
             width: 4,
             height: 4,
             borderRadius: 2,
-            backgroundColor: i % 2 ? '#ffda55' : '#50cdff',
+            backgroundColor: i % 2 ? '#ffda55' : '#ffb16a',
             opacity: progress.interpolate({
               inputRange: [0, 1],
               outputRange: [0.12, 0.35],

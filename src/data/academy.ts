@@ -17,7 +17,7 @@ export const academy: AcademyItem[] = [
       'A practical routine for reading the moving block and building a reliable rhythm.',
     category: 'Play smarter',
     kind: 'Guide',
-    publisher: 'Tower Brick · Offline guide',
+    publisher: 'SkyStack Architect · Offline guide',
     image: require('../assets/onboarding-stack.png'),
     sections: [
       {
@@ -45,7 +45,7 @@ export const academy: AcademyItem[] = [
       'Understand your entry, your current multiplier and what Cash Out actually saves.',
     category: 'Play smarter',
     kind: 'Guide',
-    publisher: 'Tower Brick · Offline guide',
+    publisher: 'SkyStack Architect · Offline guide',
     image: require('../assets/onboarding-rewards.png'),
     sections: [
       {
@@ -73,7 +73,7 @@ export const academy: AcademyItem[] = [
       'Use missions, daily rewards and your statistics to plan your next building session.',
     category: 'Play smarter',
     kind: 'Guide',
-    publisher: 'Tower Brick · Offline guide',
+    publisher: 'SkyStack Architect · Offline guide',
     image: require('../assets/onboarding-worlds.png'),
     sections: [
       {

@@ -10,6 +10,7 @@ let mockLayout = {
 };
 const mockStart = jest.fn(() => ({ id: 'round' }));
 const mockFinish = jest.fn();
+jest.mock('react-native-linear-gradient', () => require('react-native').View);
 jest.mock('../src/hooks/useLayout', () => ({ useLayout: () => mockLayout }));
 jest.mock('@react-navigation/native', () => ({ usePreventRemove: jest.fn() }));
 jest.mock('react-native-safe-area-context', () => ({

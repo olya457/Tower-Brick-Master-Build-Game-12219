@@ -40,6 +40,11 @@ export default function OnboardingScreen() {
     : Math.min(520, Math.max(220, height * (height < 700 ? 0.52 : 0.58)));
   return (
     <View style={styles.root}>
+      <LinearGradient
+        pointerEvents="none"
+        colors={colors.background}
+        style={StyleSheet.absoluteFill}
+      />
       <SkylineGlow />
       <ScrollView
         style={styles.scroll}
@@ -75,11 +80,11 @@ export default function OnboardingScreen() {
           >
             <LinearGradient
               pointerEvents="none"
-              colors={['#0e2033', '#080f1b']}
+              colors={['#874623', '#2e190f']}
               style={StyleSheet.absoluteFill}
             />
             <Reveal trigger={index} style={styles.copy}>
-              <Text style={styles.eyebrow}>WELCOME TO TOWER RUSH</Text>
+              <Text style={styles.eyebrow}>WELCOME TO SkyStack Architect</Text>
               <Text
                 accessibilityRole="header"
                 style={[
@@ -154,7 +159,7 @@ const styles = StyleSheet.create({
   copy: { width: '100%', minWidth: 0, gap: 14 },
   eyebrow: {
     width: '100%',
-    color: colors.blue,
+    color: colors.accent,
     fontSize: 9,
     fontWeight: '800',
     letterSpacing: 1.7,
@@ -182,7 +187,7 @@ const styles = StyleSheet.create({
   footer: { backgroundColor: colors.bg, paddingTop: 10, alignItems: 'center' },
   footerContent: { width: '100%', maxWidth: 420, gap: 18 },
   dots: { flexDirection: 'row', justifyContent: 'center', gap: 6 },
-  dot: { width: 6, height: 6, borderRadius: 6, backgroundColor: '#496681' },
+  dot: { width: 6, height: 6, borderRadius: 6, backgroundColor: '#a27554' },
   active: { width: 24, backgroundColor: colors.yellow },
   skip: {
     position: 'absolute',
@@ -190,8 +195,8 @@ const styles = StyleSheet.create({
     minHeight: 44,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#07152566',
+    backgroundColor: '#2e160dcc',
     borderRadius: 12,
   },
-  skipText: { color: '#b1c6da', fontSize: 10, letterSpacing: 2 },
+  skipText: { color: '#ffe1c1', fontSize: 10, letterSpacing: 2 },
 });

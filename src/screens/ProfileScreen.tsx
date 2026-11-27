@@ -60,7 +60,7 @@ export default function ProfileScreen() {
         <View
           style={[
             s.between,
-            { padding: 12, backgroundColor: '#081625', borderRadius: 9 },
+            { padding: 12, backgroundColor: '#321c12', borderRadius: 9 },
           ]}
         >
           <Text style={s.micro}>TOTAL BALANCE</Text>
@@ -103,7 +103,7 @@ export default function ProfileScreen() {
               key={m.id}
               style={{
                 borderRadius: 15,
-                borderColor: ready ? '#7b682b' : colors.border,
+                borderColor: ready ? '#b37b42' : colors.border,
               }}
             >
               <View style={s.row}>
@@ -133,7 +133,7 @@ export default function ProfileScreen() {
                     }}
                   >
                     ▰ {format(m.bricks)}{' '}
-                    <Text style={{ color: colors.blue, fontSize: 10 }}>
+                    <Text style={{ color: colors.accent, fontSize: 10 }}>
                       {' '}
                       +{m.xp} XP
                     </Text>

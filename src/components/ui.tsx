@@ -27,18 +27,19 @@ import {
   useMotion,
 } from './Motion';
 export const colors = {
-  bg: '#070f1b',
-  panel: '#112033',
-  border: '#29455f',
-  blue: '#48ceff',
-  yellow: '#ffd33e',
-  muted: '#8ca1b9',
-  white: '#f7faff',
+  bg: '#24120c',
+  background: ['#a85225', '#60331e', '#24120c'],
+  panel: '#48291c',
+  border: '#8a593b',
+  accent: '#ffc184',
+  yellow: '#ffd080',
+  muted: '#e2bfa4',
+  white: '#fff6e9',
 };
 export const format = (value: number) => value.toLocaleString('en-US');
 export function Icon({
   name,
-  color = colors.blue,
+  color = colors.accent,
   size = 24,
 }: {
   name: string;
@@ -148,7 +149,7 @@ export function Card({
     <Animated.View style={[s.card, style, motion]}>
       <LinearGradient
         pointerEvents="none"
-        colors={['#192b41', '#0d1929']}
+        colors={['#603721', '#351d14']}
         style={StyleSheet.absoluteFill}
       />
       {children}
@@ -202,13 +203,13 @@ export function Button({
       >
         <LinearGradient
           pointerEvents="none"
-          colors={secondary ? ['#203b54', '#14283e'] : ['#ffe876', '#f8bd28']}
+          colors={secondary ? ['#75452c', '#4c2b1c'] : ['#ffdc9b', '#f5a34d']}
           style={StyleSheet.absoluteFill}
         />
         <Text
           style={[
             s.buttonText,
-            secondary && { color: colors.blue },
+            secondary && { color: colors.accent },
             compact && { fontSize: 10 },
           ]}
         >
@@ -243,7 +244,7 @@ export function Progress({ value }: { value: number }) {
         }}
       >
         <LinearGradient
-          colors={['#278bd2', '#5cdbff']}
+          colors={['#e98535', '#ffd299']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
           style={{ height: 4, borderRadius: 4 }}
@@ -285,7 +286,7 @@ export function Screen({
       <View style={s.fill}>
         <LinearGradient
           pointerEvents="none"
-          colors={['#132d49', '#0b1525', '#060d17']}
+          colors={colors.background}
           locations={[0, 0.4, 1]}
           style={StyleSheet.absoluteFill}
         />
@@ -346,7 +347,7 @@ export function Popup({
             <View style={s.rewardIcon}>
               <Icon name="Brick" size={36} color={colors.yellow} />
             </View>
-            <Label>TOWER RUSH REWARD</Label>
+            <Label>SkyStack Architect REWARD</Label>
             <Title small>{title}</Title>
             {description && (
               <Text style={[s.body, { textAlign: 'center' }]}>
@@ -383,9 +384,9 @@ export const s = StyleSheet.create({
     borderColor: colors.border,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#17314a',
+    backgroundColor: '#613a26',
   },
-  level: { color: colors.blue, fontWeight: '700', fontSize: 12 },
+  level: { color: colors.accent, fontWeight: '700', fontSize: 12 },
   balance: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -395,12 +396,12 @@ export const s = StyleSheet.create({
     borderRadius: 17,
     borderWidth: 1,
     borderColor: colors.border,
-    backgroundColor: '#0d1b2d',
+    backgroundColor: '#351e14',
   },
   balanceText: { color: colors.white, fontSize: 15, fontWeight: '900' },
   micro: { color: colors.muted, fontSize: 8, letterSpacing: 1 },
   label: {
-    color: colors.blue,
+    color: colors.accent,
     fontSize: 9,
     fontWeight: '800',
     letterSpacing: 1.8,
@@ -432,10 +433,10 @@ export const s = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 12,
     borderTopWidth: 2,
-    borderColor: '#fff3b0',
+    borderColor: '#ffe4b8',
   },
   buttonText: {
-    color: '#0c1b2b',
+    color: '#32190e',
     fontSize: 12,
     fontWeight: '900',
     letterSpacing: 0.7,
@@ -443,13 +444,13 @@ export const s = StyleSheet.create({
   },
   track: {
     height: 4,
-    backgroundColor: '#06111e',
+    backgroundColor: '#29150e',
     borderRadius: 4,
     overflow: 'hidden',
   },
   overlay: {
     flex: 1,
-    backgroundColor: '#020810eF',
+    backgroundColor: '#180c08ef',
     justifyContent: 'center',
     padding: 16,
   },
@@ -465,7 +466,7 @@ export const s = StyleSheet.create({
     width: 74,
     height: 74,
     borderRadius: 24,
-    backgroundColor: '#23405a',
+    backgroundColor: '#70452b',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -475,7 +476,7 @@ export const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: 10,
-    backgroundColor: '#081524',
+    backgroundColor: '#2e190f',
     color: colors.white,
     padding: 14,
     width: '100%',

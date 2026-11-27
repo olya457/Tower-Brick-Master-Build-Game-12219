@@ -1,6 +1,6 @@
 export const assets = {
   logo: require('../assets/tower-brick-logo.png'),
-  splash: require('../assets/tower-brick-splash.png'),
+  splash: require('../assets/skystack-sunset.png'),
   onboarding: [
     require('../assets/onboarding-stack.png'),
     require('../assets/onboarding-rewards.png'),
@@ -121,7 +121,7 @@ export const missions: {
     id: 1,
     name: 'First Tower',
     description:
-      'Complete your first Tower Rush game round and begin your building journey.',
+      'Complete your first SkyStack Architect game round and begin your building journey.',
     metric: 'rounds',
     target: 1,
     bricks: 100,
@@ -140,7 +140,8 @@ export const missions: {
   {
     id: 3,
     name: 'Brick by Brick',
-    description: 'Successfully place 25 blocks across all Tower Rush games.',
+    description:
+      'Successfully place 25 blocks across all SkyStack Architect games.',
     metric: 'blocks',
     target: 25,
     bricks: 200,
@@ -159,7 +160,8 @@ export const missions: {
   {
     id: 5,
     name: 'Tower Explorer',
-    description: 'Play all three available Tower Rush games at least once.',
+    description:
+      'Play all three available SkyStack Architect games at least once.',
     metric: 'modes',
     target: 3,
     bricks: 300,
@@ -189,7 +191,7 @@ export const missions: {
     id: 8,
     name: 'Dedicated Builder',
     description:
-      'Complete 20 Tower Rush game rounds across any available game mode.',
+      'Complete 20 SkyStack Architect game rounds across any available game mode.',
     metric: 'rounds',
     target: 20,
     bricks: 450,
@@ -268,7 +270,7 @@ export const missions: {
     id: 16,
     name: 'Tower Veteran',
     description:
-      'Complete 100 Tower Rush game rounds and demonstrate your building experience.',
+      'Complete 100 SkyStack Architect game rounds and demonstrate your building experience.',
     metric: 'rounds',
     target: 100,
     bricks: 2000,
@@ -288,7 +290,7 @@ export const missions: {
     id: 18,
     name: 'Brick Millionaire',
     description:
-      'Earn a total of 100,000 Bricks from successful Tower Rush gameplay.',
+      'Earn a total of 100,000 Bricks from successful SkyStack Architect gameplay.',
     metric: 'earned',
     target: 100000,
     bricks: 5000,
@@ -297,7 +299,8 @@ export const missions: {
   {
     id: 19,
     name: 'Tower Expert',
-    description: 'Achieve 100 Perfect Drops across all your Tower Rush games.',
+    description:
+      'Achieve 100 Perfect Drops across all your SkyStack Architect games.',
     metric: 'perfects',
     target: 100,
     bricks: 1000,

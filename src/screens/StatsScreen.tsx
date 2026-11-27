@@ -57,8 +57,8 @@ export default function StatsScreen({
           <Label>YOUR STORY STARTS HERE</Label>
           <Title>NO TOWERS BUILT YET</Title>
           <Text style={[s.body, { textAlign: 'center', maxWidth: 290 }]}>
-            Complete your first Tower Rush round to unlock performance charts
-            and detailed building insights.
+            Complete your first SkyStack Architect round to unlock performance
+            charts and detailed building insights.
           </Text>
           <View style={{ width: 220 }}>
             <Button
@@ -112,12 +112,12 @@ export default function StatsScreen({
         <Svg width="100%" height={170} viewBox="0 0 320 160">
           <Defs>
             <SvgGradient id="area" x1="0" y1="0" x2="0" y2="1">
-              <Stop offset="0" stopColor={colors.blue} stopOpacity={0.45} />
-              <Stop offset="1" stopColor={colors.blue} stopOpacity={0} />
+              <Stop offset="0" stopColor={colors.accent} stopOpacity={0.45} />
+              <Stop offset="1" stopColor={colors.accent} stopOpacity={0} />
             </SvgGradient>
           </Defs>
           {[20, 60, 100, 140].map(y => (
-            <Line key={y} x1="0" y1={y} x2="320" y2={y} stroke="#27394e" />
+            <Line key={y} x1="0" y1={y} x2="320" y2={y} stroke="#795238" />
           ))}
           {points.length > 1 && (
             <Path
@@ -127,7 +127,7 @@ export default function StatsScreen({
               fill="url(#area)"
             />
           )}
-          <Path d={line} fill="none" stroke={colors.blue} strokeWidth={2} />
+          <Path d={line} fill="none" stroke={colors.accent} strokeWidth={2} />
           {points.map((p, i) => (
             <Circle
               key={i}
@@ -155,7 +155,7 @@ export default function StatsScreen({
               cx={47}
               cy={47}
               r={39}
-              stroke="#233c52"
+              stroke="#795238"
               strokeWidth={7}
               fill="none"
             />

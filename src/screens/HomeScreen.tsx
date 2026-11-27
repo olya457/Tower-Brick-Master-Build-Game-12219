@@ -59,11 +59,11 @@ export default function HomeScreen({
         <View style={styles.heroContent}>
           <Label>THE SKY IS YOURS</Label>
           <Title>WELCOME TO</Title>
-          <Text style={styles.heroTitle}>TOWER BRICK</Text>
+          <Text style={styles.heroTitle}>SkyStack Architect</Text>
           <Text
             style={[
               s.body,
-              { maxWidth: 210, marginVertical: 12, color: '#e0eaf5' },
+              { maxWidth: 210, marginVertical: 12, color: '#fff0df' },
             ]}
           >
             Stack with precision. Rise above the city. Claim legendary rewards.
@@ -85,7 +85,7 @@ export default function HomeScreen({
             <View>
               <Text style={s.micro}>BUILDER PROFILE</Text>
               <Title small>{state.name}</Title>
-              <Text style={{ color: colors.blue, fontSize: 10 }}>
+              <Text style={{ color: colors.accent, fontSize: 10 }}>
                 Level {Math.floor(state.xp / 100) + 1} Architect
               </Text>
             </View>
@@ -128,14 +128,18 @@ export default function HomeScreen({
                 styles.daily,
                 i === 6 && { flexGrow: 1 },
                 available && { borderColor: colors.yellow },
-                claimed && { backgroundColor: '#142c42' },
+                claimed && { backgroundColor: '#56331f' },
               ]}
             >
               <Text style={s.micro}>DAY {i + 1}</Text>
               <Icon
                 name={claimed ? 'Check' : available ? 'Brick' : 'Lock'}
                 color={
-                  available ? colors.yellow : claimed ? colors.blue : '#6583a1'
+                  available
+                    ? colors.yellow
+                    : claimed
+                    ? colors.accent
+                    : '#c49a79'
                 }
                 size={24}
               />
@@ -242,7 +246,7 @@ const styles = StyleSheet.create({
   },
   heroShade: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: 'rgba(3, 15, 29, 0.28)',
+    backgroundColor: 'rgba(43, 20, 10, 0.65)',
   },
   heroContent: {
     width: '100%',
@@ -253,7 +257,7 @@ const styles = StyleSheet.create({
   heroTitle: { fontSize: 29, fontWeight: '900', color: colors.yellow },
   streak: {
     color: colors.yellow,
-    backgroundColor: '#352c13',
+    backgroundColor: '#63391d',
     padding: 8,
     borderRadius: 10,
     fontSize: 10,
@@ -266,10 +270,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderWidth: 1,
     borderColor: colors.border,
-    backgroundColor: '#101e30',
+    backgroundColor: '#43271b',
     borderRadius: 14,
   },
   amount: { color: colors.white, fontWeight: '800', fontSize: 13 },
   status: { fontSize: 7, letterSpacing: 0.7, fontWeight: '700' },
-  link: { color: colors.blue, fontSize: 9, fontWeight: '800' },
+  link: { color: colors.accent, fontSize: 9, fontWeight: '800' },
 });

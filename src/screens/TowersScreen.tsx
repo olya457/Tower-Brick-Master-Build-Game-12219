@@ -52,7 +52,7 @@ export default function TowersScreen() {
               <View
                 style={[
                   s.between,
-                  { backgroundColor: '#081523', padding: 12, borderRadius: 8 },
+                  { backgroundColor: '#321c12', padding: 12, borderRadius: 8 },
                 ]}
               >
                 <Text style={s.micro}>

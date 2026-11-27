@@ -88,7 +88,7 @@ export default function ArticleScreen({
           {item.sections?.map(section => (
             <Card key={section.title}>
               <Title small>{section.title}</Title>
-              <Text style={{ color: '#bacbdb', fontSize: 15, lineHeight: 25 }}>
+              <Text style={{ color: '#f0d5bd', fontSize: 15, lineHeight: 25 }}>
                 {section.text}
               </Text>
             </Card>
@@ -104,7 +104,7 @@ export default function ArticleScreen({
               </Body>
               <Text
                 selectable
-                style={{ color: colors.blue, fontSize: 12, lineHeight: 19 }}
+                style={{ color: colors.accent, fontSize: 12, lineHeight: 19 }}
               >
                 {item.url}
               </Text>

@@ -77,9 +77,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.partouche.towerbrickmaster.buildgame"
+    namespace "com.starburst.skystack.architect"
     defaultConfig {
-        applicationId "com.partouche.towerbrickmaster.buildgame"
+        applicationId "com.starburst.skystack.architect"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

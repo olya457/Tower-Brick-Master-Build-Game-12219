@@ -30,7 +30,7 @@ export default function ShopScreen() {
       equip(selected.id);
       setNotice({
         title: 'WORLD EQUIPPED',
-        text: `${selected.name} will appear in every Tower Rush game.`,
+        text: `${selected.name} will appear in every SkyStack Architect game.`,
       });
       setSelected(null);
     } else if (purchase(selected.id)) {
@@ -87,7 +87,7 @@ export default function ShopScreen() {
                         position: 'absolute',
                         top: 8,
                         left: 6,
-                        color: '#152235',
+                        color: '#32190e',
                         backgroundColor: colors.yellow,
                         padding: 5,
                         borderRadius: 5,
@@ -129,7 +129,7 @@ export default function ShopScreen() {
                     </Text>
                     <Text
                       style={{
-                        color: colors.blue,
+                        color: colors.accent,
                         fontSize: 9,
                         fontWeight: '800',
                       }}
@@ -174,7 +174,7 @@ export default function ShopScreen() {
                       position: 'absolute',
                       right: 12,
                       top: 12,
-                      backgroundColor: '#142b43',
+                      backgroundColor: '#57321f',
                       padding: 8,
                       borderRadius: 10,
                     }}

@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import {
   Animated,
-  Image,
   ImageBackground,
   Platform,
   StyleSheet,
@@ -13,14 +12,13 @@ import { WebView } from 'react-native-webview';
 import { useLayout } from '../hooks/useLayout';
 import { assets } from '../data/catalog';
 import { Reveal, useMotion } from '../components/Motion';
-const html = `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><style>html,body{margin:0;padding:0;background:transparent;overflow:hidden;width:100%;height:100%}.track{height:5px;background:#10243c;border-radius:6px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#47cbff,#ffd43d);animation:load 4s linear forwards}@keyframes load{to{width:100%}}@media(prefers-reduced-motion:reduce){.bar{animation:none;width:100%}}</style></head><body><div class="track"><div class="bar"></div></div></body></html>`;
+const html = `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><style>html,body{margin:0;padding:0;background:transparent;overflow:hidden;width:100%;height:100%}.track{height:5px;background:#58311f;border-radius:6px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#f4a253,#ffdc9b);animation:load 4s linear forwards}@keyframes load{to{width:100%}}@media(prefers-reduced-motion:reduce){.bar{animation:none;width:100%}}</style></head><body><div class="track"><div class="bar"></div></div></body></html>`;
 export default function SplashScreen({ onDone }: { onDone: () => void }) {
-  const { width, height, insets } = useLayout();
+  const { width, insets } = useLayout();
   const motion = useMotion();
   const progress = useRef(new Animated.Value(0)).current;
   const onDoneRef = useRef(onDone);
   onDoneRef.current = onDone;
-  const logoSize = Math.max(110, Math.min(width - 64, height * 0.42, 370));
   useEffect(() => {
     const timer = setTimeout(() => onDoneRef.current(), 4000);
     const animation = Animated.timing(progress, {
@@ -43,7 +41,7 @@ export default function SplashScreen({ onDone }: { onDone: () => void }) {
     >
       <LinearGradient
         pointerEvents="none"
-        colors={['#04132922', '#07122133', '#04101bd9']}
+        colors={['#44200b05', '#47200c22', '#24120cf5']}
         style={StyleSheet.absoluteFill}
       />
       <View
@@ -53,18 +51,8 @@ export default function SplashScreen({ onDone }: { onDone: () => void }) {
         ]}
       >
         <Reveal style={styles.brand}>
-          <View
-            style={[styles.logoFrame, { width: logoSize, height: logoSize }]}
-          >
-            <Image
-              accessibilityLabel="Tower Brick logo"
-              source={assets.logo}
-              resizeMode="contain"
-              style={styles.logo}
-            />
-          </View>
           <Text style={styles.wordmark}>
-            TOWER <Text style={styles.accent}>BRICK</Text>
+            SkyStack <Text style={styles.accent}>Architect</Text>
           </Text>
           <Text style={styles.tagline}>BUILD · STACK · CONQUER</Text>
         </Reveal>
@@ -88,7 +76,7 @@ export default function SplashScreen({ onDone }: { onDone: () => void }) {
             }}
           >
             <LinearGradient
-              colors={['#47cbff', '#ffd43d']}
+              colors={['#f4a253', '#ffdc9b']}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 0 }}
               style={styles.fill}
@@ -112,22 +100,14 @@ export default function SplashScreen({ onDone }: { onDone: () => void }) {
   );
 }
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#081525' },
+  root: { flex: 1, backgroundColor: '#24120c' },
   content: {
     flex: 1,
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
     alignItems: 'center',
     paddingHorizontal: 24,
   },
   brand: { width: '100%', alignItems: 'center', gap: 18 },
-  logoFrame: {
-    borderRadius: 30,
-    overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: '#fbd04d88',
-    backgroundColor: '#102b44',
-  },
-  logo: { width: '100%', height: '100%' },
   wordmark: {
     fontFamily:
       Platform.OS === 'ios'
@@ -135,20 +115,23 @@ const styles = StyleSheet.create({
         : 'sans-serif-condensed',
     fontSize: 40,
     lineHeight: 48,
-    color: '#ffffff',
+    color: '#fff6e9',
+    textShadowColor: '#24120c',
+    textShadowOffset: { width: 0, height: 2 },
+    textShadowRadius: 8,
     textAlign: 'center',
   },
-  accent: { color: '#ffd33e' },
+  accent: { color: '#ffd080' },
   tagline: {
     fontSize: 9,
     letterSpacing: 2.6,
-    color: '#8ddaff',
+    color: '#ffe0b8',
     textAlign: 'center',
   },
   loading: { position: 'absolute', alignSelf: 'center', gap: 14 },
   track: {
     height: 5,
-    backgroundColor: '#10243c',
+    backgroundColor: '#58311f',
     borderRadius: 6,
     overflow: 'hidden',
   },
@@ -164,7 +147,7 @@ const styles = StyleSheet.create({
   },
   web: { flex: 1, backgroundColor: 'transparent' },
   loadingText: {
-    color: '#9bb2c9',
+    color: '#eed1b7',
     fontSize: 8,
     letterSpacing: 1.7,
     textAlign: 'center',

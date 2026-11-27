@@ -69,7 +69,7 @@ export default function FloatingTabBar({
             <View style={[styles.icon, selected && styles.selected]}>
               <Icon
                 name={route.name}
-                color={selected ? colors.yellow : '#8aa5bf'}
+                color={selected ? colors.yellow : '#d9b292'}
                 size={26}
               />
             </View>
@@ -86,9 +86,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 8,
-    backgroundColor: '#0c1929',
+    backgroundColor: '#362016',
     borderWidth: 1.5,
-    borderColor: '#385872',
+    borderColor: '#9a6845',
     borderRadius: 24,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 6 },
@@ -109,5 +109,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  selected: { backgroundColor: '#34301b' },
+  selected: { backgroundColor: '#704124' },
 });
