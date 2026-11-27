@@ -1,4 +1,4 @@
-package com.towerbrickmasterbuildgame
+package com.partouche.towerbrickmaster.buildgame
 
 import android.app.Application
 import com.facebook.react.PackageList

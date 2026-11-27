@@ -14,23 +14,35 @@ export function ResponsiveGrid({
 }) {
   const [width, setWidth] = useState(0);
   const { fontScale } = useWindowDimensions();
-  const { itemWidth } = getGridMetrics(
+  const { columns } = getGridMetrics(
     width,
     minWidth * Math.max(1, fontScale),
     maxColumns,
     gap,
   );
+  const items = Children.toArray(children);
+  const rows = Array.from({ length: Math.ceil(items.length / columns) }, (_, i) =>
+    items.slice(i * columns, (i + 1) * columns),
+  );
   return (
     <View
       onLayout={event => setWidth(event.nativeEvent.layout.width)}
-      style={{ width: '100%', flexDirection: 'row', flexWrap: 'wrap', gap }}
+      style={{ width: '100%', gap }}
     >
-      {Children.toArray(children).map((child, index) => (
-        <View
-          key={React.isValidElement(child) ? child.key ?? index : index}
-          style={{ width: width ? itemWidth : '100%' }}
-        >
-          {child}
+      {/* Explicit rows avoid Android rounding fractional widths onto a new line. */}
+      {rows.map((row, rowIndex) => (
+        <View key={rowIndex} style={{ flexDirection: 'row', gap }}>
+          {Array.from({ length: columns }, (_, columnIndex) => {
+            const child = row[columnIndex];
+            return (
+              <View
+                key={React.isValidElement(child) ? child.key : columnIndex}
+                style={{ flex: 1, minWidth: 0 }}
+              >
+                {child}
+              </View>
+            );
+          })}
         </View>
       ))}
     </View>
